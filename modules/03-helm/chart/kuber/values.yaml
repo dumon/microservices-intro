@@ -1,0 +1,5 @@
+# The namespace value must match the namespace passed to helm install.
+namespace: k8s-helm
+
+# Applied to each application Deployment; PostgreSQL stays at one replica.
+replicaCount: 2
