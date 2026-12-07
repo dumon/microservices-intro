@@ -3,6 +3,8 @@ kind: ConfigMap
 metadata:
   name: {{ .Release.Name }}-resources-db-init
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kuber.configMapLabels" . | nindent 4 }}
 data:
   01-create-tables.sql: |
     -- PostgreSQL runs this file only when its data directory is initialized.

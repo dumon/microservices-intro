@@ -2,5 +2,5 @@ apiVersion: v2
 name: kuber
 description: Songs and Resources microservices with their PostgreSQL databases
 type: application
-version: 0.1.0
+version: 0.1.1
 appVersion: "0.3.0"

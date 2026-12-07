@@ -3,6 +3,8 @@ kind: ConfigMap
 metadata:
   name: {{ .Release.Name }}-songs-ms-config
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kuber.configMapLabels" . | nindent 4 }}
 data:
   SONGS_MS_PORT: "8081"
   SONGS_DB_URL: {{ .Release.Name }}-songs-db
