@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-resources-ms-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "kuber.configMapLabels" . | nindent 4 }}
+data:
+  RESOURCES_MS_PORT: "8080"
+  RESOURCES_DB_URL: {{ .Release.Name }}-resources-db
+  RESOURCES_DB_PORT: "5432"
+  SONGS_MS_URL: {{ .Release.Name }}-songs-ms
+  SONGS_MS_PORT: "8081"
+  ENABLE_EUREKA_CLIENT: "false"
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
