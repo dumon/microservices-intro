@@ -1,0 +1,22 @@
+providers:
+  kubernetesGateway:
+    enabled: true
+  kubernetesIngress:
+    enabled: false
+  kubernetesCRD:
+    enabled: false
+
+ingressClass:
+  enabled: false
+
+gateway:
+  # The application chart defines the Gateway in the application namespace.
+  enabled: false
+
+ports:
+  websecure:
+    enabled: false
+
+service:
+  spec:
+    type: LoadBalancer
