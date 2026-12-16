@@ -4,7 +4,7 @@ metadata:
   name: {{ .Release.Name }}-resources-ms
   namespace: {{ .Values.namespace }}
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: {{ .Release.Name }}-resources-ms
   ports:
